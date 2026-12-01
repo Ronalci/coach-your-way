@@ -40,6 +40,8 @@ Use the user's local calendar date. Values can be numbers, booleans, or text. Th
 
 ## Health Auto Export
 
+Use folder sync for routine imports after the [one-time setup](health-auto-export-setup.md). Use the command below for a single file.
+
 Use JSON, Workout Export Version 2, and daily sleep summaries. See the [JSON export guide](https://help.healthyapps.dev/en/health-auto-export/export-format/). Pass a file and one or more `--metric` flags to `import-hae`. `--preview` shows how many records can be imported and how many malformed selected fields were skipped. For steps, use daily summaries from a single preferred source. Combining daily, hourly, or minute summaries may include overlapping samples.
 
 | Metric key | Source and normalized unit |

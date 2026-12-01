@@ -2,86 +2,68 @@
 
 [简体中文](README.md)
 
-**Tell the coach what you want to improve. Get a next step you can take today.** Your agent uses your routine and the records you already have to suggest editable starting targets. At each review, it uses your observations to show what changed and help you decide what to adjust. Your records carry over when you change goals.
+I made this skill for myself and put it here so you can try it too.
 
-Start with better sleep, more regular meals, a marathon, or any performance measure you care about.
+It gives your AI a coaching framework. Tell it what you want to improve, whether that's getting to bed earlier, eating more regular meals, or preparing for a marathon. It uses your routine and the records you have to suggest a starting target you can edit. When you check in again, you can look at what changed and decide what to try next.
 
-> I get up at 7 on workdays and usually go to bed at 12:20 a.m. I have vegetables at lunch about twice a week. I'd like to make sleep and meals more regular.
+> Say I get up at 7 on workdays, usually get to bed at 12:20 a.m., and have vegetables with lunch twice a week. The coach might suggest bedtime by midnight on workdays and three lunches with vegetables this week. I can change that to 12:10 a.m. or just focus on sleep for now.
 
-The coach might suggest **getting to bed by midnight on workdays and aiming for three lunches with vegetables this week**, then checking how it went and how you felt in the mornings. Accept those targets, change bedtime to 12:10, or track sleep alone. You confirm what gets saved.
+Grip strength and VO₂ max can help with some goals. The coach can explain what they measure and how to compare readings if you want to use them. Start with whatever information you already have.
 
-Grip strength and VO₂ max are optional. The coach can explain when a measurement would help and how to compare readings. You can start a review with manual records of sleep, food, activity, or how you felt.
+## Choose an edition
+
+| Edition | How the coach gets your data | Download |
+|---|---|---|
+| **V0.2 without Health Auto Export** | **Send a screenshot or tell the coach what to log.** An image-capable agent can read the relevant values from a sleep, workout, or food screenshot for you to confirm. You can also type a record in chat. | [Download v0.2.2](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.2/coach-your-way-v0.2.2.zip) |
+| **V0.1 Health Auto Export automation** | **Apple Watch → Apple Health → Health Auto Export → coach.** Set up the iCloud Drive automation once. When you ask the coach for a daily update or review, it reads new files from the local synced folder. The selected synced measurements are ready to use without re-entry or screenshots. | [Download v0.1.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.3/coach-your-way-v0.1.3.zip) |
+
+For V0.2, try “Read this screenshot of last night's sleep and log the duration once I've checked it. Skip the other metrics.” For V0.1, give your agent the automation folder and the metrics you want once. The automation needs agent access to local files and Python. iOS controls when background exports arrive. [One-time Health Auto Export setup](references/health-auto-export-setup.md)
 
 ## How it works
 
-Start with your goal. Choose the input paths that fit your devices, apps, and interests.
-
 ```mermaid
 flowchart TD
-    A["Describe your goal, routine, and constraints"] --> B["Get starting targets<br/>Keep, edit, or skip them"]
+    A["Tell the coach what you want to improve"] --> B["Get starting targets<br/>Keep, change, or skip them"]
     B --> C{"Use a wearable?"}
     C -->|Yes| D["Use its records<br/>For example, sync Apple Watch to Apple Health"]
-    C -->|No| E["Use phone health data<br/>or log observations by hand"]
+    C -->|No| E["Use phone data or personal observations"]
     D --> F{"Use Health Auto Export?"}
     E --> F
-    F -->|Yes| G["V0.1: import selected JSON metrics"]
-    F -->|No| H["V0.2: Apple Health ZIP/XML<br/>CSV or manual entries"]
-    G --> I{"Track food?"}
+    F -->|Yes| G["V0.1: export to iCloud Drive automatically<br/>The coach reads local synced files at review"]
+    F -->|No| H["V0.2: send a screenshot<br/>or type entries in chat"]
+    G --> I{"How do you track food?"}
     H --> I
-    I -->|With a food app| J["Share a relevant nutrition summary<br/>or map an export to CSV in V0.2"]
-    I -->|Without a food app| K["Log meals, portions, or fullness in chat"]
+    I -->|With a food app| J["V0.1 can sync nutrition written to Apple Health<br/>or share an app screenshot or summary"]
+    I -->|Without a food app| K["Log meals, portions, or how you felt as needed"]
     I -->|Skip food| L["Continue with your other goals"]
-    J --> M["Save confirmed targets and sourced records"]
+    J --> M["Save confirmed goals and relevant records"]
     K --> M
     L --> M
-    M --> N["Review what changed<br/>Keep or adjust the plan"]
-    N -->|When goals change| B
+    M --> N["Review what changed and decide what to adjust"]
+    N -->|Change goals or metrics| B
 ```
-
-## Choose a package
-
-| Edition | Data sources | Download |
-|---|---|---|
-| **V0.2 standalone edition** | Native Apple Health ZIP or XML, standard CSV, manual entries | [v0.2.1 skill ZIP](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.1/coach-your-way-v0.2.1.zip) |
-| **V0.1 Health Auto Export edition** | Health Auto Export JSON, manual entries | [v0.1.2 skill ZIP](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.2/coach-your-way-v0.1.2.zip) |
-
-For a native Apple Health export, open your profile in the iPhone Health app, choose Export All Health Data, and save the ZIP locally. Select the metrics to import. For food apps, share a summary or map the fields provided by the app to the skill's standard CSV. [Apple's export guide](https://support.apple.com/en-ca/guide/iphone/iph5ede58c3d/27/ios/27)
 
 ## Install in your agent
 
-Download the ZIP for your data source and extract the complete `coach-your-way/` folder.
+Download and extract the complete `coach-your-way/` folder. Then ask “Use coach-your-way to help me move my bedtime earlier.”
 
-| Client | Installation |
+| Agent | Installation |
 |---|---|
-| DeepSeek Harness (DSH) | Put the folder in your project's `.dsh/skills/` and start a session in that project. See the steps below. |
-| Codex | Copy the folder into the project's `.agents/skills/` or the user skill directory. |
-| Claude Code | Copy the folder into the project's `.claude/skills/` or `~/.claude/skills/`. |
-| Kimi Work | Upload the ZIP through the custom skills interface. |
-| TRAE, Grok, Doubao Work, and WorkBuddy | Try importing it in a version that supports custom skills. In file or chat-only environments, share `SKILL.md` and a short summary of the records you choose to use. |
+| Codex | Put the folder in the project's `.agents/skills/` or the user skill directory. |
+| Claude Code | Put it in the project's `.claude/skills/` or `~/.claude/skills/`. |
+| DeepSeek Harness (DSH) | Put it in the project's `.dsh/skills/` so `SKILL.md` is inside `.dsh/skills/coach-your-way/`. Open the project in Desktop or use `npx @deepseek-ai/dsh web` to start the web edition. |
+| TRAE | Add the folder through the Agent Skills import interface. |
+| Kimi Work | Upload the ZIP through its custom skill interface. |
+| Grok | Add it in a client that supports custom Skills. |
+| Doubao Work | Import the local skill from the Skills section. |
+| WorkBuddy | Upload the local package from its custom skills interface. |
 
-The command-line tools have been tested locally. Installation, script permissions, and cross-session storage still need to be checked in each client. [Agent Skills specification](https://agentskills.io/specification)
+For chat-only clients, share `SKILL.md` and the records you want to use. The command-line tools have been tested locally. Image input, scripting, and cross-session storage depend on your client. [Agent Skills specification](https://agentskills.io/specification) · [DeepSeek Harness](https://deepseek.com/en/harness/) · [DSH skill discovery](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md)
 
-### DeepSeek Harness (DSH)
+## Tell me what you change
 
-1. Put the extracted `coach-your-way/` folder in the project you want to use. The entry point should be `<project>/.dsh/skills/coach-your-way/SKILL.md`. Keep its `references/` and `scripts/` alongside it.
-2. Open the project in DeepSeek Harness Desktop. For the web edition, run `npx @deepseek-ai/dsh web` from that project and start a session with the project as its working directory. The command needs Node.js.
-3. Ask “Use coach-your-way to help me move bedtime earlier. This week I only want to log when I went to bed and how I felt in the morning.” To import observations, select a local file and tell the coach which metrics to use.
+Change the skill to fit how you work. Start in [SKILL.md](SKILL.md) to track just sleep, pick a different measure, or change how the coach writes a review.
 
-DSH also discovers project skills in `.agents/skills/`. When both project locations have a skill of the same name, DSH checks `.dsh/skills/` first. [Official DeepSeek Harness getting started](https://deepseek.com/en/harness/) · [DSH skill discovery rules](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md)
+I'd like to see how you use it and what you change. Open an issue to talk it through or send a pull request. Tell me what you were trying to do and how it went. [Open an issue](https://github.com/Ronalci/coach-your-way/issues/new) · [Send a pull request](https://github.com/Ronalci/coach-your-way/pulls)
 
-## Try with synthetic data
-
-Run these commands in the extracted `coach-your-way/` folder for your edition. The tools need Python 3.10+ and use the standard library. Add `--preview` to check counts before saving.
-
-```sh
-# V0.2
-python3 scripts/coach.py --workspace ./demo-state import-apple-health examples/apple-health.synthetic.xml --metric sleep_duration --preview
-python3 scripts/coach.py --workspace ./demo-state import-csv examples/observations.synthetic.csv
-
-# V0.1
-python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration --preview
-```
-
-Choose a private data directory outside the skill and keep using it when upgrading. Choose a comparable source for reviews of overlapping device or import data. The scripts run locally. Your chosen online agent's data policy applies to the summaries you choose to share. [Commands and data formats](references/storage.md)
-
-Run `python3 -m unittest discover -s tests` to check the tools. Licensed under [MIT](LICENSE).
+If you already have an Apple Health ZIP/XML or standard CSV, V0.2 also includes local import commands. Use the same private data directory when switching editions to keep your goals and records. The local tools require Python 3.10+. [Commands and data formats](references/storage.md) · [MIT license](LICENSE)
