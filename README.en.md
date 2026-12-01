@@ -62,6 +62,17 @@ Download and extract the complete `coach-your-way/` folder. Then ask “Use coac
 
 For chat-only clients, share `SKILL.md` and the records you want to use. The command-line tools have been tested locally. Image input, scripting, and cross-session storage depend on your client. [Agent Skills specification](https://agentskills.io/specification) · [DeepSeek Harness](https://deepseek.com/en/harness/) · [DSH skill discovery](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md)
 
+## What I'd like to build next
+
+I'll keep using this skill myself. A few things I'd like to try come from parts of my own routine that still take more work than I'd like.
+
+- **Build an iPhone app, starting with Apple Watch.** I'd like the app to read Apple Health and make those records available to the coach. Then I'd add logs for food, water, medication, and injections, so I can see how much of my routine can fit in one app.
+- **Connect more devices.** I'd start with Xiaomi, OPPO, and Huawei, then see what I can bring in from sports watches such as COROS and Suunto.
+- **Record a strength set with a video.** Film a barbell squat or a dumbbell bench press, enter the movement and weight, and see whether the app can count reps and estimate the speed of each one. I'd compare power estimates with measurements before adding them.
+- **Try a couple of hardware ideas.** One is glasses that make meals easier to log. The other is a small velocity-based training device that measures bar speed. I'd try prototypes first and consider crowdfunding if people want to use them.
+
+If one of these sounds useful, tell me how you do it today and which part takes the most work. I'd like to hear what you'd build first.
+
 ## Tell me what you change
 
 Change the skill to fit how you work. Start in [SKILL.md](SKILL.md) to track just sleep, pick a different measure, or change how the coach writes a review.
