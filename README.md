@@ -1,43 +1,37 @@
-# Bio-Logic Coach
+# 我的教练 · Coach Your Way
 
-用自己的话设定目标，让常用的 AI Agent 成为你的健康与运动教练。你可以先从作息、饮食、日常活动等一件事开始，也可以同时管理训练表现、耐力、力量或自己的专项指标。目标、优先级和底线随时可改，之前的记录继续可用。
+[English](README.en.md)
 
-这是 V0.1 的 Agent Skill。手填即可开始，Health Auto Export JSON 是可选数据入口。代码和示例中使用合成数据。
+用自己的话设定目标，让常用的 AI Agent 成为你的健康与运动教练。可以从记录睡眠、饮食或活动开始，也可以备战马拉松、提升力量，或观察自己定义的指标。目标、优先级和底线随时可改，历史记录可以继续用。
 
-## 安装
+## 安装与试用
 
-下载技能目录并保留其中的 `SKILL.md`、`references/` 和 `scripts/`。根据使用的客户端安装。
+从发布页下载技能 ZIP 并保留其中的 `SKILL.md`、`references/` 和 `scripts/`。 [下载技能 ZIP](https://github.com/Ronalci/coach-your-way/releases/latest)
 
 | 客户端 | 安装入口 |
 |---|---|
-| Codex | 将 `bio-logic-coach/` 放入项目的 `.agents/skills/` 或用户技能目录。 |
-| Claude Code | 将目录放入项目的 `.claude/skills/` 或 `~/.claude/skills/`。 |
-| Kimi Work | 用自定义技能入口上传技能 ZIP。 |
-| TRAE、Grok、豆包工作、WorkBuddy | 在支持自定义技能的版本中尝试导入技能包。只支持文件或聊天时，使用下方的纯文本方式。 |
+| Codex | 将 `coach-your-way/` 放到项目的 `.agents/skills/` 或用户技能目录。 |
+| Claude Code | 将目录放到项目的 `.claude/skills/` 或 `~/.claude/skills/`。 |
+| Kimi Work | 从自定义技能入口上传 ZIP。 |
+| TRAE、Grok、豆包工作、WorkBuddy | 从自定义技能入口尝试导入。仅支持文件或聊天时，可以把 `SKILL.md` 和愿意分享的摘要交给 Agent。 |
 
-安装建议参考客户端和 [Agent Skills 规范](https://agentskills.io/specification)。兼容性取决于当前客户端的技能导入、脚本执行和文件权限。V0.1 的 CLI 已在本地验证，各客户端仍需逐端试装。
+技能包采用 [Agent Skills 规范](https://agentskills.io/specification)。CLI 已在本地验证，客户端安装、执行脚本和跨会话保存取决于各客户端的能力，仍需逐端试装。
 
-在 Agent 里说一句你想改善的事。
+打开 Agent，说一句你想改善的事。教练会用你的语言回复，你可以随时修改目标。
 
-> 我坐得太久，想用午休十分钟活动一下，月底看看下午会不会更有精神。只记录出勤和精神评分。
+> 我坐得太久，想在午休走十分钟，一个月后看看下午会不会更有精神。先只记录有没有走和主观精神评分。
 
-你能继续用自然语言改目标，例如「周末不安排」「每两周复盘」「加入一个骑车通勤的目标」。没有脚本能力时，给 Agent `SKILL.md` 和你希望它读取的配置卡或精简日志。文件状态由你的客户端决定。
-
-## 用合成数据试跑
-
-需要 Python 3.10+，脚本只用标准库。在技能目录运行以下命令。
+手填即可开始。Health Auto Export 是可选数据源。你也可以先试用合成数据：
 
 ```sh
 python3 scripts/coach.py --workspace ./demo-state profile
-python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration --metric sleep_start --metric sleep_end --preview
-python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration --metric sleep_start --metric sleep_end
+python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration --preview
+python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration
 python3 scripts/coach.py --workspace ./demo-state summary --metric sleep_duration --as-of 2026-10-05
 ```
 
-真实使用时选择技能目录之外的私人数据目录。详细说明见 [本地工具协议](references/storage.md)。Health Auto Export 建议先选 JSON、Workout Export Version 2、日级睡眠汇总，再在本地预览想导入的字段。导入脚本在本地执行，无网络调用。若使用在线 Agent，发送的配置卡和摘要由该客户端按自身的数据政策处理。
+Python 3.10+，只用标准库。真实使用时，请选择技能目录之外的私人数据目录。脚本本地运行。在线 Agent 对你选择分享的卡片和摘要适用该客户端的数据政策。详细命令和字段见 [本地工具协议（英文）](references/storage.md)。
 
-## 验证与许可证
+从 Bio-Logic Coach 升级时，选用原来的私人数据目录即可继承配置和记录。
 
-`python3 -m unittest discover -s tests` 运行端到端测试。
-
-MIT
+运行 `python3 -m unittest discover -s tests` 可验证工具。许可证为 [MIT](LICENSE)。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local goal configuration and observation storage for Bio-Logic Coach."""
+"""Local goal configuration and observation storage for Coach Your Way."""
 
 import argparse
 import hashlib

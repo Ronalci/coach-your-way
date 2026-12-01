@@ -1,26 +1,26 @@
-# 设计教练配置
+# Design a goal configuration
 
-目标定义使用者想改善、维持、观察或达成的事情。把用户原话保存到目标名称，目标细节可以包括日期、目标值、条件和希望采用的比较方式。
+A goal can express something the user wants to observe, improve, maintain, or achieve. Preserve the user's wording. Add a target date, value, condition, or comparison method when the user supplies one.
 
-## 从最小记录量开始
+## Start with a small log
 
-挑选用户愿意收集、能帮助做决定的数据。用户只想观察时，一条主观记录也足够开始。允许用户选择设备数据、手填、已有日志或暂时空缺。只有为提出可靠建议需要时，再询问训练经历、器材、时间或个人基线。
+Choose information the user wants to collect that could change a decision. One subjective observation can support a first review. The user can choose wearable data, manual logs, existing notes, or a temporary baseline without entries. Ask about experience, equipment, time, or prior results when the immediate guidance depends on them.
 
-| 使用者想做的事 | 可以开始记录 | 复盘可以回答 |
+| User goal | A small starting log | A review question |
 |---|---|---|
-| 作息更规律 | 入睡与起床时间，或主观精神评分 | 哪些日期偏离自己的时间窗口 |
-| 看清饮食习惯 | 餐次、份量描述或饱足感 | 哪种日程下最容易漏餐，哪条习惯值得继续 |
-| 增加日常活动 | 完成步行的天数、时长或轻松程度 | 当前安排能否做到，什么时段最容易持续 |
-| 增加力量或肌肉 | 同一动作的重量、次数或训练质量 | 训练安排是否能完成，近期能否逐步加量 |
-| 完成马拉松或刷新成绩 | 比赛日、近期跑量、关键课和恢复 | 离目标还有多久，本周负荷与执行如何 |
-| 提升跳跃或专项能力 | 统一测试条件下的测量和关键训练 | 专项成绩是否改善、哪些条件影响可比性 |
-| 减脂同时重视表现 | 用户选定的趋势和可比的专项测试 | 哪项正在改善，哪项逼近用户设定的底线 |
+| Keep a more regular sleep schedule | Sleep and wake times or a subjective energy rating | Which days fell outside the user's schedule |
+| Understand eating habits | Meals, a portion description, or how full the user felt | Which routines go with skipped meals or consistent eating |
+| Move more during the day | Walking days, minutes, or perceived effort | Which time or setting makes the habit easier |
+| Improve strength or build muscle | Load, reps, or training quality for a comparable lift | How manageable was the current training volume |
+| Finish or improve a marathon | Race date, recent mileage, key sessions, and recovery | How is training progressing against the goal and race date |
+| Improve jumping or a sports skill | Measurements under consistent test conditions and key sessions | How has the skill changed under comparable conditions |
+| Lose fat while tracking performance | Body-weight trends and a comparable sports test | Which metrics are moving toward the user's targets |
 
-用户自定义的场景同样适用。比如「三个月后骑车上班，坡上不必停」可以跟踪同一坡段是否停下、时间和主观强度。起步时和用户约定一次可复用的观察方式，后续再根据记录修订。
+The same structure works for goals outside this list. To track whether a user can ride a hill on the way to work without stopping, for example, record stops, time, or effort on that route. Agree on a repeatable observation and refine it as needed.
 
-## 多个目标
+## Set priorities and guardrails
 
-- 用目标列表顺序表达用户的优先级，并保持用户用语。若用户明确说目标同等重要，写入约束并在冲突时请求取舍。
-- 底线是取舍的边界，例如保留每周至少一个完整休息日。将用户自定的偏好和不可接受的变化分别记录。
-- 相关指标可以支持多个目标。举例来说，同一跑步记录可以用于训练执行和专项表现。腕表估算最大摄氧量、比赛成绩和力量测试分别按各自口径复盘。
-- 指标改名时可保留原标识符以继承历史。改变单位、计算或测量条件时记录口径，必要时建立新标识符。
+- Express priorities in goal order and keep the user's language. When goals are equally important, preserve that in the constraints and ask the user to choose when they conflict.
+- A guardrail marks a boundary for tradeoffs, such as keeping one full rest day each week. Record ordinary preferences and firm limits separately.
+- A metric can serve several goals. Review watch-estimated VO₂ max, race times, and strength tests in their own measurement context.
+- Keep the same metric key when changing only its display label. Record any change to the unit, measurement procedure, or calculation. Introduce a new key when the previous and new observations would otherwise be confused.
