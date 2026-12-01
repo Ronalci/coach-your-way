@@ -243,13 +243,17 @@ def import_rows(args, result):
         yield row
 
 
+def write_observations(database, rows):
+    database.executemany(
+        "INSERT INTO observations VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE "
+        "SET day = excluded.day, metric = excluded.metric, payload = excluded.payload",
+        ((row["id"], row["day"], row["metric"], dump_json(row)) for row in rows),
+    )
+
+
 def save_observations(database, rows):
     with database:
-        database.executemany(
-            "INSERT INTO observations VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE "
-            "SET day = excluded.day, metric = excluded.metric, payload = excluded.payload",
-            ((row["id"], row["day"], row["metric"], dump_json(row)) for row in rows),
-        )
+        write_observations(database, rows)
 
 
 def summary(database, args):

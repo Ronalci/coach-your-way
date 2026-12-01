@@ -2,86 +2,68 @@
 
 [English](README.en.md)
 
-**把手头的记录变成今天就能做的一步。** 告诉 Agent 你想改善什么、平时怎么过、已经记了什么，教练就能给你一组可改的起步目标。每次复盘，它会用你的记录找变化，和你决定下周要不要调、调什么。换目标，原来的记录接着用。
+我做了一个自己平时会用的 Skill，整理出来给大家试试。
 
-想睡规律一点、吃得更有规律、备战马拉松，或提升自己在意的一项运动表现，都可以从一句话开始。
+这个 Skill 提供了一套教练框架。你告诉 AI 你现在想改善什么，比如睡得规律一点、吃得更有规律，或者准备一场马拉松。它会根据你的作息和已有记录，给你一个可以自己改的起步目标，再用接下来的记录跟你一起看，下一步要怎么调。
 
-> 我工作日 7 点起床，最近经常 00:20 才上床。午餐一周大概两天有蔬菜。我想先把睡眠和饮食规律起来。
+> 比如我工作日 7 点起床，最近经常 00:20 才上床，午餐一周大概两天有蔬菜。教练可以建议先试工作日 00:00 前上床、这周三顿午餐加蔬菜。我也可以改成 00:10，或者这周先只管睡眠。
 
-教练可以建议**工作日 00:00 前上床、有蔬菜的午餐从每周 2 次试到 3 次**，一周后一起看执行情况和早上的精神。你可以接受、把时间改成 00:10，或者先只记睡眠。目标由你确认后保存。
+握力、最大摄氧量这些指标，有就可以一起看。你想了解的话，教练可以解释怎么测、怎么比较。平时手头有什么记录，就从什么开始。
 
-握力、最大摄氧量（VO₂ max）等是选填项。教练会在它们对当前目标有帮助时解释为什么值得测、怎么在相同条件下比较。用手填的睡眠、饮食、活动或主观感受，也能开始复盘。
+## 选一个版本
 
-## 使用流程
+| 版本 | 怎么给教练数据 | 安装包 |
+|---|---|---|
+| **V0.2 无 Health Auto Export** | **发截图或直接说。** 睡眠、训练、饮食记录在手机上有现成页面，就截图发给支持图片的 AI。它读出相关数字，你确认一下就能记。也可以直接在对话里手填。 | [下载 v0.2.2](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.2/coach-your-way-v0.2.2.zip) |
+| **V0.1 Health Auto Export 自动化版** | **Apple Watch → Apple 健康 → Health Auto Export → 教练。** 用一次配置把数据自动导出到 iCloud Drive。之后问教练今天怎么练、或者做周复盘时，它会从本地同步目录读取新数据。已同步的指标不用再填一遍或上传截图。 | [下载 v0.1.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.3/coach-your-way-v0.1.3.zip) |
 
-从目标出发，按你已有的设备和 App 选数据入口。只记录和当前目标有关的内容。
+用 V0.2，可以直接说「这是我昨晚的睡眠截图，帮我确认是几小时，记下来，其他指标先跳过」。用 V0.1，先把 Health Auto Export 自动化目录和想跟踪的指标告诉教练。这个入口需要 Agent 能读本地文件和运行 Python，自动导出的文件何时到达由 iOS 调度。 [Health Auto Export 一次配置](references/health-auto-export-setup.md)
+
+## 整个流程怎么走
 
 ```mermaid
 flowchart TD
-    A["说出目标、作息和限制"] --> B["教练给起步建议值<br/>你确认、修改或跳过"]
-    B --> C{"有穿戴设备？"}
-    C -->|有| D["取设备记录<br/>例如把 Apple Watch 数据同步到 Apple 健康"]
-    C -->|无| E["用手机健康记录<br/>或手填睡眠、活动和感受"]
-    D --> F{"用 Health Auto Export？"}
+    A["告诉教练你想改善什么"] --> B["教练给起步建议<br/>你可以确认、修改或跳过"]
+    B --> C{"用穿戴设备吗？"}
+    C -->|用| D["用已有穿戴记录<br/>如 Apple Watch 同步到 Apple 健康"]
+    C -->|不用| E["用手机上已有的数据<br/>或记录自己的观察"]
+    D --> F{"用 Health Auto Export 吗？"}
     E --> F
-    F -->|用| G["V0.1：按需导入 JSON"]
-    F -->|不用| H["V0.2：Apple 健康 ZIP/XML<br/>也可用 CSV 或手填"]
-    G --> I{"怎么记录饮食？"}
+    F -->|用| G["V0.1：自动导出到 iCloud Drive<br/>教练在复盘时读本地同步文件"]
+    F -->|不用| H["V0.2：截图给 AI 读<br/>或在对话里手填"]
+    G --> I{"这次怎么记饮食？"}
     H --> I
-    I -->|用饮食 App| J["分享所需营养汇总<br/>V0.2 也可把导出整理成 CSV"]
-    I -->|不用饮食 App| K["用对话手记餐次、份量或饱足感"]
-    I -->|暂不关注饮食| L["跳过饮食记录"]
-    J --> M["按已确认目标保存记录和来源"]
+    I -->|用饮食 App| J["V0.1 可同步已写入 Apple 健康的营养数据<br/>也可以分享 App 截图或汇总"]
+    I -->|不用饮食 App| K["需要时说一下餐次、份量或感受"]
+    I -->|暂不关注饮食| L["继续关注其他目标"]
+    J --> M["保存确认过的目标和相关记录"]
     K --> M
     L --> M
-    M --> N["到复盘日看变化<br/>决定维持还是调整"]
-    N -->|按需要修改目标| B
+    M --> N["复盘，看变化，再决定怎么调"]
+    N -->|想换目标或调整指标| B
 ```
 
-## 选择安装包
+## 装进你平时用的 Agent
 
-| 版本 | 数据入口 | 下载 |
-|---|---|---|
-| **V0.2 无 Health Auto Export** | Apple 健康原生 ZIP 或 XML、标准 CSV、手填 | [v0.2.1 安装包](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.1/coach-your-way-v0.2.1.zip) |
-| **V0.1 Health Auto Export 版** | Health Auto Export JSON、手填 | [v0.1.2 安装包](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.2/coach-your-way-v0.1.2.zip) |
+下载并解压，保留整个 `coach-your-way/` 目录。安装后，说「用 coach-your-way 帮我看看，我想先把睡觉时间提前一点」。
 
-从 iPhone「健康」导出原生数据时，打开个人头像并点「导出所有健康数据」，把 ZIP 保存在本地，再选要导入的指标。饮食 App 可以提供汇总，或者把它支持导出的字段整理成 Skill 的标准 CSV。 [Apple 导出说明](https://support.apple.com/en-ca/guide/iphone/iph5ede58c3d/27/ios/27)
-
-## 安装到你的 Agent
-
-下载适合你的 ZIP，解压后保留整个 `coach-your-way/` 目录。
-
-| 客户端 | 安装方式 |
+| Agent | 怎么装 |
 |---|---|
-| DeepSeek Harness（DSH） | 将整个目录放到项目的 `.dsh/skills/`，从该项目开始会话。见下面的用法。 |
-| Codex | 将目录放到项目的 `.agents/skills/` 或用户技能目录。 |
-| Claude Code | 将目录放到项目的 `.claude/skills/` 或 `~/.claude/skills/`。 |
+| Codex | 放到项目的 `.agents/skills/` 或用户技能目录。 |
+| Claude Code | 放到项目的 `.claude/skills/` 或 `~/.claude/skills/`。 |
+| DeepSeek Harness（DSH） | 放到项目的 `.dsh/skills/`，让 `SKILL.md` 位于 `.dsh/skills/coach-your-way/`。Desktop 打开该项目，Web 可用 `npx @deepseek-ai/dsh web` 启动。 |
+| TRAE | 从 Agent Skills 的导入入口添加技能目录。 |
 | Kimi Work | 从自定义技能入口上传 ZIP。 |
-| TRAE、Grok、豆包工作、WorkBuddy | 在支持自定义技能的版本里尝试导入。只有文件或聊天能力时，可以提供 `SKILL.md` 和你愿意分享的简短摘要。 |
+| Grok | 在支持自定义 Skills 的客户端添加技能。 |
+| 豆包工作 | 从「技能」入口导入本地技能。 |
+| WorkBuddy | 从自定义技能入口上传本地技能包。 |
 
-命令行工具已本地验证，各客户端的安装、脚本权限和跨会话保存仍需逐端验证。 [Agent Skills 规范](https://agentskills.io/specification)
+如果客户端只有聊天能力，可以把 `SKILL.md` 和你想给它的记录交给 AI。命令行工具已在本地验证，客户端的图片、脚本和跨会话能力取决于你用的版本。 [Agent Skills 规范](https://agentskills.io/specification) · [DeepSeek Harness 官方说明](https://deepseek.com/harness/) · [DSH Skill 目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md)
 
-### DeepSeek Harness（DSH）
+## 改完欢迎来聊
 
-1. 把解压得到的 `coach-your-way/` 放进你想使用的项目，让入口文件位于 `<项目目录>/.dsh/skills/coach-your-way/SKILL.md`。保留同目录的 `references/` 和 `scripts/`。
-2. 在 DeepSeek Harness Desktop 中打开这个项目。使用 Web 版时，可以在该项目目录下运行 `npx @deepseek-ai/dsh web` 启动，再在该项目的工作目录中开始会话。Web 启动命令需要 Node.js。
-3. 在会话里说「用 coach-your-way 帮我设置目标。我想先把睡觉时间提前一点，这周只记录上床时间和早上的精神。」需要导入时，给它你选定的本地文件，并告诉它要用的指标。
+这个 Skill 可以按你自己的习惯改。想只看睡眠、换个指标，或者改一下复盘的写法，都可以从 [SKILL.md](SKILL.md) 改起。
 
-DSH 也识别项目内的 `.agents/skills/`。如果同一项目的多个位置装了同名 Skill，DSH 优先读取 `.dsh/skills/`。 [DeepSeek Harness 官方入门](https://deepseek.com/harness/) · [DSH Skill 发现规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md)
+改完欢迎来跟我聊，也可以直接发 PR。告诉我你平时怎么用、改了哪段、试下来顺不顺。我也想看看大家会把它改成什么样。 [开个 Issue](https://github.com/Ronalci/coach-your-way/issues/new) · [提交 PR](https://github.com/Ronalci/coach-your-way/pulls)
 
-## 用合成数据试跑
-
-在对应安装包的 `coach-your-way/` 目录运行命令。Python 3.10+，脚本只用标准库。可先加 `--preview` 看看会导入多少条记录。
-
-```sh
-# V0.2
-python3 scripts/coach.py --workspace ./demo-state import-apple-health examples/apple-health.synthetic.xml --metric sleep_duration --preview
-python3 scripts/coach.py --workspace ./demo-state import-csv examples/observations.synthetic.csv
-
-# V0.1
-python3 scripts/coach.py --workspace ./demo-state import-hae examples/health-auto-export.synthetic.json --metric sleep_duration --preview
-```
-
-正式使用时，请在技能目录外选一个私人数据目录。升级时继续使用原目录即可继承目标和记录。复盘重叠的设备或导入数据时，先选定可比较的来源。脚本本地运行，你选择分享给在线 Agent 的摘要适用该客户端的数据政策。 [命令与数据格式](references/storage.md)
-
-运行 `python3 -m unittest discover -s tests` 可验证工具。许可证为 [MIT](LICENSE)。
+已有 Apple 健康 ZIP/XML 或标准 CSV 的用户，也可以用 V0.2 的本地导入命令。换版本时，把原来的私人数据目录交给新版本，已有目标和记录就能接着用。本地工具需要 Python 3.10+。 [命令与数据格式](references/storage.md) · [MIT 许可证](LICENSE)

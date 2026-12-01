@@ -1,2 +1,4 @@
 examples/health-auto-export.synthetic.json export-ignore
 scripts/health_auto_export.py export-ignore
+scripts/sync_hae.py export-ignore
+tests/test_sync_hae.py export-ignore

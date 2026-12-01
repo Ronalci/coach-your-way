@@ -9,6 +9,8 @@ WEIGHT_TO_KG = {"kg": 1, "g": 0.001, "lb": 0.45359237, "lbs": 0.45359237}
 DISTANCE_TO_KM = {"km": 1, "m": 0.001, "mi": 1.609344, "yd": 0.0009144}
 BPM = {"bpm": 1, "count/min": 1, "beats/min": 1}
 VO2 = {"ml/kg/min": 1, "ml/(kg*min)": 1, "ml/(min·kg)": 1}
+ENERGY_TO_KCAL = {"kcal": 1, "kj": 1 / 4.184}
+MASS_TO_GRAMS = {"g": 1, "mg": 0.001, "kg": 1000}
 METRICS = {
     "body_weight": ("body_weight", "kg", WEIGHT_TO_KG),
     "weight_body_mass": ("body_weight", "kg", WEIGHT_TO_KG),
@@ -17,6 +19,14 @@ METRICS = {
     "step_count": ("steps", "count", {"count": 1, "steps": 1}),
     "vo2_max": ("vo2_max", "mL/kg/min", VO2),
     "vo2max": ("vo2_max", "mL/kg/min", VO2),
+    "dietary_energy": ("nutrition_energy", "kcal", ENERGY_TO_KCAL),
+    "dietary_energy_consumed": ("nutrition_energy", "kcal", ENERGY_TO_KCAL),
+    "protein": ("nutrition_protein", "g", MASS_TO_GRAMS),
+    "dietary_protein": ("nutrition_protein", "g", MASS_TO_GRAMS),
+    "carbohydrates": ("nutrition_carbs", "g", MASS_TO_GRAMS),
+    "dietary_carbohydrates": ("nutrition_carbs", "g", MASS_TO_GRAMS),
+    "total_fat": ("nutrition_fat", "g", MASS_TO_GRAMS),
+    "dietary_fat_total": ("nutrition_fat", "g", MASS_TO_GRAMS),
 }
 SLEEP_KEYS = {"sleep_duration", "sleep_start", "sleep_end"}
 WORKOUT_KEYS = {"workout_duration", "workout_distance", "workout_avg_heart_rate"}

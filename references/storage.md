@@ -62,4 +62,4 @@ Overlapping asleep segments from the same source are counted once. Segments at m
 
 ## Existing Health Auto Export records
 
-Open the same private workspace to keep your existing profile and observations. Records retain their source when different imports cover the same dates. The V0.1.1 package remains available for Health Auto Export JSON. The Git checkout also includes the legacy adapter for existing callers. [V0.1.1 release](https://github.com/Ronalci/coach-your-way/releases/tag/v0.1.1)
+Open the same private workspace to keep your existing profile and observations. Records retain their source when different inputs cover the same dates. The V0.1.3 Health Auto Export edition supports synced JSON automation folders. The Git checkout also includes its adapter for existing callers. [Health Auto Export setup](health-auto-export-setup.md)
