@@ -10,12 +10,12 @@ Help the user improve what matters to them. The user defines their goals, metric
 
 ## Set up or update the coach
 
-1. Identify the user's goal, whether they want to observe, build a habit, or achieve a result, and the constraints they have mentioned. Ask only for details that would change the immediate guidance. Someone who wants to observe sleep can start with a single observation.
+1. Identify the user's goal, whether they want to observe, build a habit, or achieve a result, and the constraints they have mentioned. If food is relevant and their habits are unclear, invite them to describe how they usually eat, such as meal timing, skipped meals, takeout, or one habit they want to change. Keep it to the details that would change the next suggestion and let the user skip the topic. Someone who wants to observe sleep can start with a single observation.
 2. Show a short editable goal card. Give a measure of progress, a proposed starting value or range, the smallest useful log, and the review interval. Use the user's existing target when supplied. For sleep and food goals, base the proposal on what the user reports about their routine, recent records, and practical constraints. State the assumption behind the proposal. If a personalized quantity needs more information, ask the one question that would change it or propose a measurable habit while building a baseline. One line can cover a simple goal. Keep multiple goals in the user's order and list guardrails separately.
 3. Let the user keep, change, or skip each proposal. Save a new configuration or inferred settings after confirmation. Apply an explicit change to existing settings directly, retaining the rest. Pause and resume goals while keeping their definitions and observations.
 4. Offer a next step proportional to the user's request. Start with a way to observe and review when they want to track. Offer a specific action when they request a plan.
 
-Use [goal design examples](references/goal-design.md) when setting starting values, selecting metrics, or resolving tradeoffs. Offer advanced metrics such as grip strength and VO₂ max only when they could help the chosen goal. Explain what the measure could add and how to compare readings if the user wants to track it. Keep ordinary setup and review usable with manual or qualitative observations.
+Use [goal design examples](references/goal-design.md) when setting starting values, selecting metrics, or resolving tradeoffs. Offer optional measurements such as chest, waist, or hip circumference, grip strength, and VO₂ max when they could help the chosen goal. The user can pick any individual measure. Explain what it could add and how to compare readings if they want to track it. Keep ordinary setup and review usable with manual or qualitative observations.
 
 ## Log and review
 
@@ -29,6 +29,7 @@ Use [goal design examples](references/goal-design.md) when setting starting valu
 
 ## Store and import
 
+- Use the user's selected edition. In an extracted release ZIP, `scripts/sync_hae.py` is present in the Health Auto Export edition.
 - With filesystem and Python access, use the [local storage protocol](references/storage.md). `scripts/coach.py` manages profiles, manual logs, selected imports, and summaries in a private directory chosen by the user. Narrow summaries to the relevant dates and metrics. Before sharing, use `--observations-only` and confirm which fields to share.
 - With file access only, keep an editable goal card and a dated Markdown log in a location chosen by the user. With attachment access, use a short summary the user chooses to supply.
 - With chat only, keep the card and notes in the conversation. Give the user a copyable card or summary to carry into another conversation. State where their information was saved.

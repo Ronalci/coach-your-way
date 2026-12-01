@@ -15,6 +15,8 @@ Use the user's baseline and routine to suggest a feasible first target. State th
 | Usually gets to bed at 00:20 and has to get up at 07:00 on workdays | Try going to bed by 00:00 on workdays for one week. Track bedtime and morning energy. |
 | Eats vegetables at lunch on two weekdays, and wants that to happen more often | Try three weekday lunches with vegetables. Count the lunches at the next weekly review. |
 
+When the user wants help with food, start with one simple prompt about their usual eating habits. For example, ask what meals are typical on a workday or when they tend to skip a meal or get takeout. Use the answer to suggest a target that fits their routine. Offer the option to skip this part.
+
 For goals that need more information to suggest a useful amount, ask about the missing baseline or start with a measure the user can observe. A food goal can be a meal frequency or portion habit. Use a calorie or nutrient target only when it fits the user's goal and there is enough relevant information to justify a personal proposal.
 
 Keep reported bedtime separate from estimated sleep onset. For example, use a manual `bedtime` metric for when the user went to bed and the imported `sleep_start` metric for the device's estimate of when sleep began.
@@ -34,6 +36,8 @@ Keep reported bedtime separate from estimated sleep onset. For example, use a ma
 The same structure works for goals outside this list. To track whether a user can ride a hill on the way to work without stopping, for example, record stops, time, or effort on that route. Agree on a repeatable observation and refine it as needed.
 
 Grip strength and VO₂ max are optional. If grip strength would help, explain how readings taken with the same device and setup can support trend comparisons. If aerobic capacity is relevant, explain what a VO₂ max reading represents and keep wearable estimates and lab measurements distinct. If the user has neither measure, continue with the observations already available, such as effort on a familiar route or how a session felt.
+
+Chest, waist, and hip circumference are optional and can be tracked independently. Use `chest_circumference`, `waist_circumference`, or `hip_circumference` and keep the unit and measuring location consistent. Record the measurement site when it matters, such as waist measured at the navel. Let the user decide how often to measure.
 
 ## Set priorities and guardrails
 

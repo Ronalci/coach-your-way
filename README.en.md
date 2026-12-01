@@ -6,16 +6,18 @@ I made this skill for myself and put it here so you can try it too.
 
 It gives your AI a coaching framework. Tell it what you want to improve, whether that's getting to bed earlier, eating more regular meals, or preparing for a marathon. It uses your routine and the records you have to suggest a starting target you can edit. When you check in again, you can look at what changed and decide what to try next.
 
+If you want help with food, describe a typical day. How many meals do you usually have? When do you get takeout or skip a meal because work gets busy? Start with the one thing you want to change.
+
 > Say I get up at 7 on workdays, usually get to bed at 12:20 a.m., and have vegetables with lunch twice a week. The coach might suggest bedtime by midnight on workdays and three lunches with vegetables this week. I can change that to 12:10 a.m. or just focus on sleep for now.
 
-Grip strength and VO₂ max can help with some goals. The coach can explain what they measure and how to compare readings if you want to use them. Start with whatever information you already have.
+Chest, waist, and hip circumference, grip strength, and VO₂ max are optional. If you only want to track your waist, record just that. The coach can explain how to measure and compare readings. Start with whatever information you already have.
 
 ## Choose an edition
 
 | Edition | How the coach gets your data | Download |
 |---|---|---|
-| **V0.2 without Health Auto Export** | **Send a screenshot or tell the coach what to log.** An image-capable agent can read the relevant values from a sleep, workout, or food screenshot for you to confirm. You can also type a record in chat. | [Download v0.2.2](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.2/coach-your-way-v0.2.2.zip) |
-| **V0.1 Health Auto Export automation** | **Apple Watch → Apple Health → Health Auto Export → coach.** Set up the iCloud Drive automation once. When you ask the coach for a daily update or review, it reads new files from the local synced folder. The selected synced measurements are ready to use without re-entry or screenshots. | [Download v0.1.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.3/coach-your-way-v0.1.3.zip) |
+| **V0.2 without Health Auto Export** | **Send a screenshot or tell the coach what to log.** An image-capable agent can read the relevant values from a sleep, workout, or food screenshot for you to confirm. You can also type a record in chat. | [Download v0.2.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.3/coach-your-way-v0.2.3.zip) |
+| **V0.1 Health Auto Export automation** | **Apple Watch → Apple Health → Health Auto Export → coach.** Set up the iCloud Drive automation once. When you ask the coach for a daily update or review, it reads new files from the local synced folder. The selected synced measurements are ready to use without re-entry or screenshots. | [Download v0.1.4](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.4/coach-your-way-v0.1.4.zip) |
 
 For V0.2, try “Read this screenshot of last night's sleep and log the duration once I've checked it. Skip the other metrics.” For V0.1, give your agent the automation folder and the metrics you want once. The automation needs agent access to local files and Python. iOS controls when background exports arrive. [One-time Health Auto Export setup](references/health-auto-export-setup.md)
 
@@ -23,7 +25,7 @@ For V0.2, try “Read this screenshot of last night's sleep and log the duration
 
 ```mermaid
 flowchart TD
-    A["Tell the coach what you want to improve"] --> B["Get starting targets<br/>Keep, change, or skip them"]
+    A["Share your goals, routine, and constraints<br/>Describe how you eat if food is relevant"] --> B["Get starting targets<br/>Keep, change, or skip them"]
     B --> C{"Use a wearable?"}
     C -->|Yes| D["Use its records<br/>For example, sync Apple Watch to Apple Health"]
     C -->|No| E["Use phone data or personal observations"]
