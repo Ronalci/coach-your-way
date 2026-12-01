@@ -1,0 +1,55 @@
+{
+  "data": {
+    "metrics": [
+      {
+        "name": "sleep_analysis",
+        "units": "hr",
+        "data": [
+          {
+            "date": "2026-10-05 00:00:00 +0800",
+            "totalSleep": 7.5,
+            "asleep": 0.5,
+            "core": 3.5,
+            "deep": 1.5,
+            "rem": 2.0,
+            "sleepStart": "2026-10-04 23:00:00 +0800",
+            "sleepEnd": "2026-10-05 06:30:00 +0800",
+            "source": "Synthetic Watch"
+          }
+        ]
+      },
+      {
+        "name": "weight_body_mass",
+        "units": "lb",
+        "data": [{"qty": 168, "date": "2026-10-05 07:05:00 +0800", "source": "Synthetic Scale"}]
+      },
+      {
+        "name": "resting_heart_rate",
+        "units": "count/min",
+        "data": [{"qty": 58, "date": "2026-10-05 07:00:00 +0800", "source": "Synthetic Watch"}]
+      },
+      {
+        "name": "vo2_max",
+        "units": "mL/kg/min",
+        "data": [{"qty": 42, "date": "2026-10-05 19:00:00 +0800", "source": "Synthetic Watch"}]
+      },
+      {
+        "name": "step_count",
+        "units": "count",
+        "data": [{"qty": 8120, "date": "2026-10-05 00:00:00 +0800", "source": "Synthetic Watch"}]
+      }
+    ],
+    "workouts": [
+      {
+        "id": "synthetic-workout-001",
+        "name": "Running",
+        "start": "2026-10-05 18:30:00 +0800",
+        "end": "2026-10-05 18:32:00 +0800",
+        "duration": 120,
+        "distance": {"qty": 0.25, "units": "mi"},
+        "avgHeartRate": {"qty": 144, "units": "count/min"},
+        "source": {"name": "Synthetic Workouts", "identifier": "example.synthetic"}
+      }
+    ]
+  }
+}
