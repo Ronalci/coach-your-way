@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HealthData locale="en_US">
+  <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Demo Scale" unit="lb" value="168" startDate="2026-10-05 07:05:00 +0800" endDate="2026-10-05 07:05:00 +0800"/>
+  <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Demo Watch" unit="count/min" value="58" startDate="2026-10-05 07:00:00 +0800" endDate="2026-10-05 07:00:00 +0800"/>
+  <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Demo Watch" unit="mL/min·kg" value="42" startDate="2026-10-05 19:00:00 +0800" endDate="2026-10-05 19:00:00 +0800"/>
+  <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Demo Watch" unit="count" value="100" startDate="2026-10-05 08:00:00 +0800" endDate="2026-10-05 08:05:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Watch" value="HKCategoryValueSleepAnalysisInBed" startDate="2026-10-04 22:00:00 +0800" endDate="2026-10-05 07:00:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Watch" value="HKCategoryValueSleepAnalysisAsleepCore" startDate="2026-10-04 23:00:00 +0800" endDate="2026-10-05 04:00:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Watch" value="HKCategoryValueSleepAnalysisAsleepDeep" startDate="2026-10-05 03:30:00 +0800" endDate="2026-10-05 04:00:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Watch" value="HKCategoryValueSleepAnalysisAwake" startDate="2026-10-05 04:00:00 +0800" endDate="2026-10-05 04:30:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Watch" value="HKCategoryValueSleepAnalysisAsleepREM" startDate="2026-10-05 04:30:00 +0800" endDate="2026-10-05 06:30:00 +0800"/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Demo Phone" value="HKCategoryValueSleepAnalysisAsleep" startDate="2026-10-04 23:00:00 +0800" endDate="2026-10-05 06:15:00 +0800"/>
+  <Workout workoutActivityType="HKWorkoutActivityTypeRunning" sourceName="Demo Watch" duration="120" durationUnit="s" startDate="2026-10-05 18:30:00 +0800" endDate="2026-10-05 18:32:00 +0800">
+    <WorkoutStatistics type="HKQuantityTypeIdentifierDistanceWalkingRunning" sum="0.25" unit="mi"/>
+    <WorkoutStatistics type="HKQuantityTypeIdentifierHeartRate" average="144" unit="count/min"/>
+  </Workout>
+</HealthData>

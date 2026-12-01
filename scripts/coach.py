@@ -2,6 +2,7 @@
 """Local goal configuration and observation storage for Coach Your Way."""
 
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -10,11 +11,18 @@ import re
 import sqlite3
 import sys
 from collections import Counter
-from contextlib import closing
+from contextlib import closing, nullcontext
 from datetime import date, timedelta
 from pathlib import Path
 
-from health_auto_export import SUPPORTED, normalize
+import apple_health
+
+try:
+    import health_auto_export
+except ModuleNotFoundError as exc:
+    if exc.name != "health_auto_export":
+        raise
+    health_auto_export = None
 
 
 METRIC_KEY = re.compile(r"[a-z][a-z0-9_]{0,63}")
@@ -136,7 +144,7 @@ def observation_id(namespace, identity):
     return f"{namespace}:{digest}"
 
 
-def manual_observation(item):
+def manual_observation(item, source="manual"):
     if not isinstance(item, dict) or item.keys() - {"id", "day", "metric", "value", "unit", "note"}:
         raise ValueError("log entries need day, metric and value; optional fields are id, unit and note")
     value = item.get("value")
@@ -149,17 +157,22 @@ def manual_observation(item):
         "metric": metric_key(item.get("metric")),
         "value": value,
         "unit": text(item.get("unit", ""), "unit", allow_empty=True),
-        "source": "manual",
+        "source": source,
     }
     if "note" in item:
         result["note"] = text(item["note"], "note", allow_empty=True)
     if "id" in item:
         result["entry_id"] = text(item["id"], "id")
-    result["id"] = observation_id("manual", result.get("entry_id", result))
+    result["id"] = observation_id(source, result.get("entry_id", result))
     return result
 
 
 def imported_observation(row):
+    if row["source"] == "apple_health":
+        identity = [row["metric"], row["time"], row["device"], row.get("activity")]
+        if not row["metric"].startswith("sleep_"):
+            identity.append(row["end_time"])
+        return {**row, "id": observation_id("apple", identity)}
     workout = row.get("activity_id")
     identity = [row["metric"], workout] if workout else [
         row["metric"], row["time"], row["device"]
@@ -167,12 +180,75 @@ def imported_observation(row):
     return {**row, "id": observation_id("hae", identity)}
 
 
+def csv_value(raw, kind):
+    if kind == "text":
+        return raw
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError:
+        value = raw
+    if not kind:
+        return value if type(value) in (bool, int, float) else raw
+    if kind == "number" and type(value) in (int, float):
+        return value
+    if kind == "boolean" and type(value) is bool:
+        return value
+    raise ValueError("value does not match its type")
+
+
+def csv_observations(path, selected):
+    required = {"day", "metric", "value"}
+    optional = {"id", "note", "unit", "value_type"}
+    stream = nullcontext(sys.stdin) if path == "-" else Path(path).open(encoding="utf-8-sig", newline="")
+    try:
+        with stream as handle:
+            reader = csv.DictReader(handle, strict=True)
+            columns = reader.fieldnames or []
+            if len(set(columns)) != len(columns) or not required <= set(columns) <= required | optional:
+                raise ValueError("CSV requires day, metric and value. Optional: id, note, unit, value_type")
+            for item in reader:
+                if selected and item.get("metric") not in selected:
+                    continue
+                try:
+                    if None in item or any(value is None for value in item.values()):
+                        raise ValueError("incorrect column count")
+                    kind = item.pop("value_type", "").strip().lower()
+                    item["value"] = csv_value(item["value"].strip(), kind)
+                    if not item.get("id", "").strip():
+                        item.pop("id", None)
+                    yield manual_observation(item, source="csv")
+                except (ValueError, OverflowError):
+                    raise ValueError(f"invalid CSV observation at line {reader.line_num}") from None
+    except (csv.Error, UnicodeError) as exc:
+        raise ValueError("invalid UTF-8 CSV") from exc
+
+
+def import_rows(args, result):
+    selected = set(args.metric or [])
+    if args.command == "import-apple-health":
+        samples = apple_health.observations(args.path, selected, args.since, args.source, result["skipped"])
+        rows = map(imported_observation, samples)
+    elif args.command == "import-hae":
+        samples, skipped = health_auto_export.normalize(read_json(args.path), selected)
+        result["skipped"].update(skipped)
+        rows = map(imported_observation, samples)
+    else:
+        rows = csv_observations(args.path, selected)
+    seen = set()
+    for row in rows:
+        if row["id"] not in seen:
+            seen.add(row["id"])
+            result["metrics"][row["metric"]] += 1
+            result["records"] += 1
+        yield row
+
+
 def save_observations(database, rows):
     with database:
         database.executemany(
             "INSERT INTO observations VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE "
             "SET day = excluded.day, metric = excluded.metric, payload = excluded.payload",
-            [(row["id"], row["day"], row["metric"], dump_json(row)) for row in rows],
+            ((row["id"], row["day"], row["metric"], dump_json(row)) for row in rows),
         )
 
 
@@ -220,10 +296,21 @@ def parser():
     save.add_argument("path", help="JSON file or - for stdin")
     log = commands.add_parser("log", help="save one or more manual observations")
     log.add_argument("path", help="JSON file or - for stdin")
-    export = commands.add_parser("import-hae", help="import explicitly selected Health Auto Export v2 observations")
-    export.add_argument("path", help="JSON file or - for stdin")
-    export.add_argument("--metric", action="append", required=True, choices=SUPPORTED)
-    export.add_argument("--preview", action="store_true")
+    native = commands.add_parser("import-apple-health", help="import selected metrics from an Apple Health XML or ZIP")
+    native.add_argument("path", help="Apple Health XML or ZIP export")
+    native.add_argument("--metric", action="append", required=True, choices=apple_health.SUPPORTED)
+    native.add_argument("--since", type=calendar_day, help="include observations on or after YYYY-MM-DD")
+    native.add_argument("--source", help="include only this exact source name")
+    native.add_argument("--preview", action="store_true")
+    csv_import = commands.add_parser("import-csv", help="import observations from a standard CSV")
+    csv_import.add_argument("path", help="UTF-8 CSV file or - for stdin")
+    csv_import.add_argument("--metric", action="append", type=metric_key)
+    csv_import.add_argument("--preview", action="store_true")
+    if health_auto_export is not None:
+        export = commands.add_parser("import-hae", help="import explicitly selected Health Auto Export v2 observations")
+        export.add_argument("path", help="JSON file or - for stdin")
+        export.add_argument("--metric", action="append", required=True, choices=health_auto_export.SUPPORTED)
+        export.add_argument("--preview", action="store_true")
     report = commands.add_parser("summary", help="show the selected observations within a date window")
     report.add_argument("--days", type=int, help="window length, defaults to the profile's review interval")
     report.add_argument("--as-of", default=date.today().isoformat())
@@ -236,18 +323,18 @@ def parser():
 
 def run(args):
     rows = []
-    skipped = {}
-    if args.command == "import-hae":
-        samples, skipped = normalize(read_json(args.path), set(args.metric))
-        # Use the last row for a duplicate identity within the same file.
-        rows = list({row["id"]: row for row in map(imported_observation, samples)}.values())
+    result = None
+    if args.command.startswith("import-"):
         result = {
-            "metrics": {key: sum(row["metric"] == key for row in rows) for key in dict.fromkeys(args.metric)},
-            "skipped": skipped,
-            "records": len(rows),
+            "metrics": Counter(dict.fromkeys(args.metric or [], 0)),
+            "skipped": Counter(),
+            "records": 0,
             "preview": args.preview,
         }
+        rows = import_rows(args, result)
         if args.preview:
+            for _ in rows:
+                pass
             return result
     elif args.command == "log":
         data = read_json(args.path)
@@ -268,7 +355,7 @@ def run(args):
         if args.command == "summary":
             return summary(database, args)
         save_observations(database, rows)
-        if args.command == "import-hae":
+        if result is not None:
             return result
         return {"records": len(rows)}
 

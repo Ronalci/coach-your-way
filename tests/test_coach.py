@@ -6,11 +6,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "coach.py"
 FIXTURE = ROOT / "examples" / "health-auto-export.synthetic.json"
+APPLE = ROOT / "examples" / "apple-health.synthetic.xml"
+CSV = ROOT / "examples" / "observations.synthetic.csv"
 DAY = "2026-10-05"
 
 
@@ -75,6 +78,7 @@ class CoachTest(unittest.TestCase):
         for key, value in settings.items():
             self.assertEqual(saved[key], value)
 
+    @unittest.skipUnless(FIXTURE.exists(), "legacy Health Auto Export adapter excluded from this package")
     def test_import_preview_privacy_deduplication_and_units(self):
         options = (
             str(FIXTURE), "--metric", "sleep_duration", "--metric", "sleep_start",
@@ -108,6 +112,7 @@ class CoachTest(unittest.TestCase):
         )
         self.assertEqual(self.summary("--all")["observations"], [])
 
+    @unittest.skipUnless(FIXTURE.exists(), "legacy Health Auto Export adapter excluded from this package")
     def test_unrecognized_unit_does_not_drop_other_workout_fields(self):
         export = json.loads(FIXTURE.read_text(encoding="utf-8"))
         export["data"]["workouts"][0]["distance"]["units"] = "unknown"
@@ -118,6 +123,7 @@ class CoachTest(unittest.TestCase):
         self.assertEqual(result["metrics"], {"workout_duration": 1, "workout_distance": 0})
         self.assertEqual(result["skipped"]["unsupported_or_invalid_workout_field"], 1)
 
+    @unittest.skipUnless(FIXTURE.exists(), "legacy Health Auto Export adapter excluded from this package")
     def test_workout_view_uses_goal_metrics(self):
         self.save(0, {"name": "首马跑进四小时", "metrics": ["workout_duration", "workout_distance"]})
         self.cli("import-hae", str(FIXTURE), "--metric", "workout_duration",
@@ -147,6 +153,72 @@ class CoachTest(unittest.TestCase):
         self.assertEqual(shared["observations"][0]["value"], "好一些")
         self.assertNotIn("profile", shared)
         self.assertNotIn("revision", shared)
+
+    def test_apple_zip_sleep_workouts_source_filter_and_repeat_import(self):
+        archive = self.workspace.parent / "export.zip"
+        with ZipFile(archive, "w") as output:
+            output.write(APPLE, "apple_health_export/export.xml")
+            output.writestr("apple_health_export/export_cda.xml", "not the selected document")
+        options = (
+            "import-apple-health", str(archive), "--source", "Demo Watch", "--since", DAY,
+            "--metric", "sleep_duration", "--metric", "sleep_start", "--metric", "sleep_end",
+            "--metric", "workout_duration", "--metric", "workout_distance",
+            "--metric", "workout_avg_heart_rate", "--metric", "vo2_max",
+        )
+        self.assertEqual(self.cli(*options, "--preview")["records"], 7)
+        self.assertFalse(self.workspace.exists())
+        self.cli(*options)
+        self.cli(*options)
+        records = self.summary("--all")["observations"]
+        self.assertEqual(len(records), 7)
+        self.assertTrue(all(row["source"] == "apple_health" and row["device"] == "Demo Watch" for row in records))
+        rows = {row["metric"]: row for row in records}
+        self.assertEqual(rows["sleep_duration"]["day"], DAY)
+        self.assertEqual(rows["sleep_duration"]["value"], 420)
+        self.assertEqual(rows["sleep_start"]["value"], "23:00")
+        self.assertEqual(rows["sleep_end"]["value"], "06:30")
+        self.assertEqual(rows["workout_duration"]["value"], 2)
+        self.assertAlmostEqual(rows["workout_distance"]["value"], 0.40234)
+        self.assertEqual(rows["workout_avg_heart_rate"]["value"], 144)
+        self.assertEqual(rows["vo2_max"]["unit"], "mL/kg/min")
+        self.assertNotIn("body_weight", rows)
+
+    def test_apple_xml_import_records_sources_separately(self):
+        self.cli("import-apple-health", str(APPLE), "--metric", "sleep_duration", "--metric", "body_weight")
+        rows = self.summary("--metric", "sleep_duration")["observations"]
+        self.assertEqual({row["device"]: row["value"] for row in rows}, {"Demo Watch": 420, "Demo Phone": 435})
+        weight = self.summary("--metric", "body_weight")["observations"][0]
+        self.assertAlmostEqual(weight["value"], 76.20352)
+
+    def test_incomplete_apple_xml_rolls_back(self):
+        malformed = self.workspace.parent / "incomplete.xml"
+        malformed.write_text(APPLE.read_text(encoding="utf-8").replace("</HealthData>", ""), encoding="utf-8")
+        error = self.cli("import-apple-health", str(malformed), "--metric", "body_weight", fail=True)
+        self.assertIn("invalid Apple Health XML", error)
+        self.assertEqual(self.summary("--all")["observations"], [])
+
+    def test_csv_import_types_selection_and_repeat_import(self):
+        self.save(0, {"name": "午休散步", "metrics": ["walk_minutes", "walk_energy", "walk_completed"]})
+        options = ("import-csv", str(CSV), "--metric", "walk_minutes", "--metric", "walk_completed")
+        self.assertEqual(self.cli(*options, "--preview")["records"], 2)
+        self.cli(*options)
+        self.cli(*options)
+        self.assertEqual(self.summary()["metrics"], {"walk_minutes": 1, "walk_completed": 1, "walk_energy": 0})
+        self.cli("import-csv", str(CSV))
+        rows = {row["metric"]: row for row in self.summary()["observations"]}
+        self.assertEqual(rows["walk_minutes"]["value"], 12)
+        self.assertIs(rows["walk_completed"]["value"], True)
+        self.assertEqual(rows["walk_energy"]["value"], "更有精神")
+        self.assertTrue(all(row["source"] == "csv" for row in rows.values()))
+
+    def test_invalid_csv_value_rolls_back(self):
+        invalid = self.workspace.parent / "invalid.csv"
+        invalid.write_text(
+            "day,metric,value,value_type\n2026-10-05,walk_minutes,12,number\n"
+            "2026-10-05,walk_completed,wrong,boolean\n", encoding="utf-8",
+        )
+        self.assertIn("line 3", self.cli("import-csv", str(invalid), fail=True))
+        self.assertEqual(self.summary("--all")["observations"], [])
 
 
 if __name__ == "__main__":

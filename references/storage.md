@@ -38,20 +38,28 @@ Use the user's local calendar date. Values can be numbers, booleans, or text. Th
 - `--observations-only` omits the profile. Review the selected records and their source details before sharing.
 - Editing a goal only changes the profile. Reusing its metric keys makes previous records available to new and resumed goals.
 
-## Health Auto Export
+## Native Apple Health export
 
-Use JSON, Workout Export Version 2, and daily sleep summaries. See the [JSON export guide](https://help.healthyapps.dev/en/health-auto-export/export-format/). Pass a file and one or more `--metric` flags to `import-hae`. `--preview` shows how many records can be imported and how many malformed selected fields were skipped. For steps, use daily summaries from a single preferred source. Combining daily, hourly, or minute summaries may include overlapping samples.
+Save the ZIP from Export All Health Data in the iPhone Health app. `import-apple-health <export.zip-or-xml>` takes that ZIP or the extracted HealthData XML. Pass at least one `--metric`. Add `--since YYYY-MM-DD` to limit the window, `--source "Exact Source Name"` to use one recording source, and `--preview` to see counts without writing records. The importer streams the export locally and retains only selected observations and their source information. [Apple's export guide](https://support.apple.com/en-ca/guide/iphone/iph5ede58c3d/27/ios/27)
 
 | Metric key | Source and normalized unit |
 |---|---|
 | `body_weight` | Weight in kg |
 | `resting_heart_rate` | Resting heart rate in bpm |
 | `vo2_max` | Estimated or measured VO₂ max in mL/kg/min |
-| `steps` | Count per export group |
-| `sleep_duration` | Total sleep from a daily summary in minutes |
+| `steps` | Count per source sample, with start and end timestamps |
+| `sleep_duration` | Minutes asleep per session and source, assigned to the wake date |
 | `sleep_start`, `sleep_end` | Sleep start and end in local HH:mm, assigned to the wake date |
-| `workout_duration` | Workout v2 duration in minutes |
-| `workout_distance` | Structured Workout v2 distance in km |
-| `workout_avg_heart_rate` | Workout v2 average heart rate in bpm |
+| `workout_duration` | Exported workout duration in minutes |
+| `workout_distance` | Distance in km when the workout supplies a total or an unambiguous distance statistic |
+| `workout_avg_heart_rate` | Average heart rate in bpm when present in workout statistics |
 
-Imports retain the observation time and workout type when available. The same metric sample or workout ID can be imported again to refresh the record. Records from several devices or granularities need to be reconciled before aggregation. The tool retains selected fields and reports counts or error categories.
+Overlapping asleep segments from the same source are counted once. Segments at most two hours apart are grouped into one session, and gaps add zero asleep minutes. Steps remain source samples. Choose one comparable source before reviewing overlapping device samples. Re-importing the same export refreshes its existing observations. Native exports are imported when requested.
+
+## Standard CSV
+
+`import-csv <file-or->` accepts UTF-8 CSV with `day,metric,value` and optional `unit,id,note,value_type`. Use the same dates, metric keys, and record IDs as for manual entries. The optional `value_type` is `number`, `boolean`, or `text`. Without it, a JSON number or lowercase `true` or `false` is typed automatically, and other values are text. Set `value_type` to `text` to preserve a value that resembles a number or boolean. Use `--metric` to select rows by metric and `--preview` to check counts without saving. [Synthetic CSV example](../examples/observations.synthetic.csv)
+
+## Existing Health Auto Export records
+
+Open the same private workspace to keep your existing profile and observations. Records retain their source when different imports cover the same dates. The V0.1.1 package remains available for Health Auto Export JSON. The Git checkout also includes the legacy adapter for existing callers. [V0.1.1 release](https://github.com/Ronalci/coach-your-way/releases/tag/v0.1.1)

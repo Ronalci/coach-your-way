@@ -1,0 +1,4 @@
+day,metric,value,unit,id,value_type,note
+2026-10-05,walk_minutes,12,min,demo-walk-minutes,number,Lunch walk
+2026-10-05,walk_energy,更有精神,,demo-walk-energy,text,手填体感
+2026-10-05,walk_completed,true,,demo-walk-completed,boolean,

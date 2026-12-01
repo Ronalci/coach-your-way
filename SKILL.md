@@ -1,6 +1,6 @@
 ---
 name: coach-your-way
-description: Help users configure a personal AI health and fitness coach from natural language. Use for tracking, improving, or reviewing daily habits, sleep, nutrition, activity, recovery, or sport performance. Supports custom goals, priorities, guardrails, manual logs, and selected Health Auto Export JSON fields. 为用户配置自己的 AI 健康与运动教练，适用于睡眠、饮食、日常习惯、运动和专项表现，支持自定义目标、优先级、底线、手填及 Health Auto Export 导入。
+description: Help users configure a personal AI health and fitness coach from natural language. Use for tracking, improving, or reviewing daily habits, sleep, nutrition, activity, recovery, or sport performance. Supports custom goals, priorities, guardrails, manual logs, CSV, and native Apple Health exports. 为用户配置自己的 AI 健康与运动教练，适用于睡眠、饮食、日常习惯、运动和专项表现，支持自定义目标、优先级、底线、手填、CSV 和 Apple 健康原生导入。
 license: MIT
 ---
 
@@ -31,4 +31,4 @@ Use [goal design examples](references/goal-design.md) when they help select a me
 - With filesystem and Python access, use the [local storage protocol](references/storage.md). `scripts/coach.py` manages profiles, manual logs, selected imports, and summaries in a private directory chosen by the user. Narrow summaries to the relevant dates and metrics. Before sharing, use `--observations-only` and confirm which fields to share.
 - With file access only, keep an editable goal card and a dated Markdown log in a location chosen by the user. With attachment access, use a short summary the user chooses to supply.
 - With chat only, keep the card and notes in the conversation. Give the user a copyable card or summary to carry into another conversation. State where their information was saved.
-- Health Auto Export is an optional input. Import the file and fields selected by the user. Keep source exports, the database, and summaries with real observations in the user's private data directory.
+- Import Apple Health XML or ZIP files and standard CSV using the file, metrics, and period selected by the user. Preview the import first. Keep source exports, the database, and summaries with real observations in the user's private data directory. When data from several devices or import formats overlaps, use a source the user selects for comparisons.
