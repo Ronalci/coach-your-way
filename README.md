@@ -6,16 +6,18 @@
 
 这个 Skill 提供了一套教练框架。你告诉 AI 你现在想改善什么，比如睡得规律一点、吃得更有规律，或者准备一场马拉松。它会根据你的作息和已有记录，给你一个可以自己改的起步目标，再用接下来的记录跟你一起看，下一步要怎么调。
 
+如果想一起看饮食，可以说说你平时怎么吃。比如一天通常吃几顿、哪顿常叫外卖、工作忙的时候会不会漏餐。先说你最想改的那一点就行。
+
 > 比如我工作日 7 点起床，最近经常 00:20 才上床，午餐一周大概两天有蔬菜。教练可以建议先试工作日 00:00 前上床、这周三顿午餐加蔬菜。我也可以改成 00:10，或者这周先只管睡眠。
 
-握力、最大摄氧量这些指标，有就可以一起看。你想了解的话，教练可以解释怎么测、怎么比较。平时手头有什么记录，就从什么开始。
+三围（胸围、腰围、臀围）、握力、最大摄氧量都可以选着记。比如你只想看腰围的变化，那就只记腰围。你想了解的话，教练可以解释怎么测、怎么比较。平时手头有什么记录，就从什么开始。
 
 ## 选一个版本
 
 | 版本 | 怎么给教练数据 | 安装包 |
 |---|---|---|
-| **V0.2 无 Health Auto Export** | **发截图或直接说。** 睡眠、训练、饮食记录在手机上有现成页面，就截图发给支持图片的 AI。它读出相关数字，你确认一下就能记。也可以直接在对话里手填。 | [下载 v0.2.2](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.2/coach-your-way-v0.2.2.zip) |
-| **V0.1 Health Auto Export 自动化版** | **Apple Watch → Apple 健康 → Health Auto Export → 教练。** 用一次配置把数据自动导出到 iCloud Drive。之后问教练今天怎么练、或者做周复盘时，它会从本地同步目录读取新数据。已同步的指标不用再填一遍或上传截图。 | [下载 v0.1.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.3/coach-your-way-v0.1.3.zip) |
+| **V0.2 无 Health Auto Export** | **发截图或直接说。** 睡眠、训练、饮食记录在手机上有现成页面，就截图发给支持图片的 AI。它读出相关数字，你确认一下就能记。也可以直接在对话里手填。 | [下载 v0.2.3](https://github.com/Ronalci/coach-your-way/releases/download/v0.2.3/coach-your-way-v0.2.3.zip) |
+| **V0.1 Health Auto Export 自动化版** | **Apple Watch → Apple 健康 → Health Auto Export → 教练。** 用一次配置把数据自动导出到 iCloud Drive。之后问教练今天怎么练、或者做周复盘时，它会从本地同步目录读取新数据。已同步的指标不用再填一遍或上传截图。 | [下载 v0.1.4](https://github.com/Ronalci/coach-your-way/releases/download/v0.1.4/coach-your-way-v0.1.4.zip) |
 
 用 V0.2，可以直接说「这是我昨晚的睡眠截图，帮我确认是几小时，记下来，其他指标先跳过」。用 V0.1，先把 Health Auto Export 自动化目录和想跟踪的指标告诉教练。这个入口需要 Agent 能读本地文件和运行 Python，自动导出的文件何时到达由 iOS 调度。 [Health Auto Export 一次配置](references/health-auto-export-setup.md)
 
@@ -23,7 +25,7 @@
 
 ```mermaid
 flowchart TD
-    A["告诉教练你想改善什么"] --> B["教练给起步建议<br/>你可以确认、修改或跳过"]
+    A["告诉教练你的目标、作息和限制<br/>想看饮食时，说说平时怎么吃"] --> B["教练给起步建议<br/>你可以确认、修改或跳过"]
     B --> C{"用穿戴设备吗？"}
     C -->|用| D["用已有穿戴记录<br/>如 Apple Watch 同步到 Apple 健康"]
     C -->|不用| E["用手机上已有的数据<br/>或记录自己的观察"]
