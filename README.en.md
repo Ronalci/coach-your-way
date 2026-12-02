@@ -12,6 +12,18 @@ If you want help with food, describe a typical day. How many meals do you usuall
 
 Chest, waist, and hip circumference, grip strength, and VO₂ max are optional. If you only want to track your waist, record just that. The coach can explain how to measure and compare readings. Start with whatever information you already have.
 
+## How I use it
+
+I use an Apple Watch with Health Auto Export. My current priorities, in order, are **fat loss, athletic performance, VO₂ max, and strength**. When I review my progress, I look at my weight trend alongside how training has been going before deciding what to change.
+
+1. **I let the Apple Watch do some of the logging.** Sleep, activity, and workouts go into Apple Health, and I use Health Auto Export to pass the synced records to the coach. When it helps, I add a line in chat about what I ate or how a workout felt.
+2. **I start a fresh Codex chat each day.** I ask it to read my saved goals and the last few days of records first. Then we talk through training, food, or anything I might want to adjust that day. We save the records I've confirmed locally so the next chat can pick up where I left off.
+3. **I review the day in the evening.** I set up an evening task in Codex to look back at the day's records and plan for tomorrow. I use prompts like this one.
+
+   > Use coach-your-way to look at today's records and compare them with the last few days. Does it make sense to stick with tomorrow's training and food plan? Save the entries we confirm.
+
+You can pick your own goals and put them in whatever order makes sense to you. If all you want is a more consistent bedtime, you could start by logging when you went to bed and how you felt the next day.
+
 ## Choose an edition
 
 | Edition | How the coach gets your data | Download |
